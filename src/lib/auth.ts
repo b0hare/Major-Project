@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createSupabaseServerClient } from "./supabase.server";
+import { createSupabaseServerClient, isSupabaseConfigured } from "./supabase.server";
 import { redirect } from "@tanstack/react-router";
 import { getRequest } from "@tanstack/react-start/server";
 
@@ -24,6 +24,8 @@ export const signOut = createServerFn({ method: "POST" }).handler(async () => {
 });
 
 export const getUser = createServerFn({ method: "GET" }).handler(async () => {
+  if (!isSupabaseConfigured()) return null;
+
   const supabase = createSupabaseServerClient();
   const {
     data: { user },
